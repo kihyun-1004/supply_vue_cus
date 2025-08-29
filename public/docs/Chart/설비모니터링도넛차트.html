@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+  <style>
+    #legend {
+      font-family: Arial;
+      font-size: 14px;
+      margin-left: 30px;
+    }
+    .dot {
+      height: 12px;
+      width: 12px;
+      display: inline-block;
+      margin-right: 5px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div style="display: flex; align-items: center;">
+    <canvas id="donutChart" width="200" height="200"></canvas>
+    <div id="legend">
+      <div><span class="dot" style="background-color: black;"></span> 설비수: 100</div>
+      <div><span class="dot" style="background-color: #4da6ff;"></span> 가동수: 82</div>
+      <div><span class="dot" style="background-color: #cc3333;"></span> 비가동수: 18</div>
+    </div>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('donutChart').getContext('2d');
+
+    new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['가동', '비가동'],
+        datasets: [{
+          data: [82, 18],
+          backgroundColor: ['#4da6ff', '#cc3333'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        cutout: '70%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => `${ctx.label}: ${ctx.raw}개`
+            }
+          },
+          datalabels: {
+            color: ['#4da6ff', '#cc3333'],
+            font: {
+              weight: 'bold',
+              size: 16
+            },
+            formatter: (value, ctx) => {
+              const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+              const pct = ((value / total) * 100).toFixed(0);
+              return `${ctx.chart.data.labels[ctx.dataIndex]}: ${pct}%`;
+            }
+          }
+        }
+      },
+      plugins: [ChartDataLabels]
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+version: "3"
+services: 
+  eureka-server:
+    image: supply_vue:latest
+    container_name: supply_vue
+    restart: always
+    ports:
+      - 8111:80
+    networks:
+      - hcnc-msa-net
+networks:
+  hcnc-msa-net:
+    external: true

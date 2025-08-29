@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+</head>
+<body>
+  <div id="chartContainer" style="height: 400px; width: 100%;"></div>
+
+  <script>
+    const colors = {
+      'active': "#9ACD32",    // 초록
+      'idle': "#FFD700",      // 노랑
+      'offline': "#FF69B4",   // 분홍
+      'rest': "#1E90FF",      // 파랑
+      'shutdown': "#000000"   // 검정
+    };
+
+    const dataPoints = [
+      {
+        label: "12/23(목)",
+        data: [
+          { start: new Date("2021-12-23T07:00:00"), end: new Date("2021-12-23T12:00:00"), color: colors.idle },
+          { start: new Date("2021-12-23T12:00:00"), end: new Date("2021-12-23T14:00:00"), color: colors.offline },
+          { start: new Date("2021-12-23T14:00:00"), end: new Date("2021-12-23T23:59:00"), color: colors.active }
+        ]
+      },
+      {
+        label: "12/24(금)",
+        data: [
+          { start: new Date("2021-12-24T07:00:00"), end: new Date("2021-12-24T20:00:00"), color: colors.active },
+          { start: new Date("2021-12-24T20:00:00"), end: new Date("2021-12-24T22:00:00"), color: colors.rest },
+          { start: new Date("2021-12-24T22:00:00"), end: new Date("2021-12-25T00:00:00"), color: colors.shutdown }
+        ]
+      }
+      // 나머지 날짜도 동일한 형식으로 추가
+    ];
+
+    const chart = new CanvasJS.Chart("chartContainer", {
+      animationEnabled: true,
+      axisX: {
+        title: "시간",
+        valueFormatString: "HH:mm",
+        intervalType: "hour",
+        interval: 2,
+        labelAngle: -45
+      },
+      axisY: {
+        title: "날짜",
+        reversed: true
+      },
+      data: dataPoints.map(day => ({
+        type: "rangeBar",
+        showInLegend: false,
+        name: day.label,
+        dataPoints: day.data.map(segment => ({
+          x: [segment.start, segment.end],
+          y: day.label,
+          color: segment.color
+        }))
+      }))
+    });
+
+    chart.render();
+  </script>
+</body>
+</html>

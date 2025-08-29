@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <canvas id="downtimeChart" width="1200" height="400"></canvas>
+
+  <script>
+    const ctx = document.getElementById('downtimeChart').getContext('2d');
+
+    const data = {
+      labels: ['챔버1', '라인운휴', '조업시간', '물량대기', '휴식', 'OPCap비', '고장시간', '공정대기', '준비시간', '품목활동교체', '순간정지', '비계획기타', '시간가동률'],
+      datasets: [
+        {
+          label: '정상 가동',
+          data: [100, 100, 100, 0, 0, 83.4, 0, 0, 0, 0, 0, 0, 73.2],
+          backgroundColor: 'rgba(147, 132, 219, 0.8)', // 보라색
+          stack: '시간'
+        },
+        {
+          label: '계획정지',
+          data: [0, 0, 0, 4.7, 0, 0, 0, 0, 1.4, 10.5, 0, 0, 0],
+          backgroundColor: 'orange',
+          stack: '시간'
+        },
+        {
+          label: '비계획정지',
+          data: [0, 0, 0, 0, 0, 0, 1.2, 0.5, 6.8, 0.9, 0.8, 0, 0],
+          backgroundColor: 'red',
+          stack: '시간'
+        }
+      ]
+    };
+
+    const options = {
+      responsive: true,
+      plugins: {
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              const value = context.raw;
+              return `${context.dataset.label}: ${value}%`;
+            }
+          }
+        },
+        legend: {
+          position: 'top'
+        }
+      },
+      scales: {
+        x: {
+          stacked: true,
+          ticks: {
+            autoSkip: false,
+            maxRotation: 45,
+            minRotation: 45
+          }
+        },
+        y: {
+          stacked: true,
+          title: {
+            display: true,
+            text: '비율 (%)'
+          },
+          max: 100
+        }
+      }
+    };
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: data,
+      options: options
+    });
+  </script>
+</body>
+</html>
